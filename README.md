@@ -1,73 +1,57 @@
-# Algorithm Visualizer
+# AlgoViz
 
-Welcome to the **Algorithm Visualizer**! This project showcases various sorting and pathfinding algorithms through interactive visualizations, making it easy to understand their workings.
+**Learn algorithms by watching them run.** Sorting and pathfinding algorithms, animated step by step.
 
-## Table of Contents
-- [Features](#features)
-- [Sorting Algorithms](#sorting-algorithms)
-- [Pathfinding Algorithms](#pathfinding-algorithms)
-- [Technologies Used](#technologies-used)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [Author](#author)
-- [License](#license)
+**Live:** [algorithm-visualizer-theta-opal.vercel.app](https://algorithm-visualizer-theta-opal.vercel.app/)
 
-## Features
-- **Sorting Section**: Visualize and understand the following sorting algorithms:
-  - Bubble Sort
-  - Selection Sort
-  - Insertion Sort
+![A* searching a grid in AlgoViz](docs/pathfinder.jpg)
 
-- **Pathfinding Section**: Explore the workings of various pathfinding algorithms:
-  - A* (A Star)
-  - Dijkstra's Algorithm
-  - Breadth-First Search (BFS)
-  - Depth-First Search (DFS)
+My first React project. Algorithms clicked for me once I could see them move, so I built the tool I wanted when I was learning.
 
-## Sorting Algorithms
-### Bubble Sort
-A simple sorting algorithm that repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order.
+## What's inside
 
-### Selection Sort
-An in-place comparison sorting algorithm that divides the input list into two parts: a sorted and an unsorted section, repeatedly selecting the smallest (or largest) element from the unsorted section.
+**Sorting:** Bubble, Selection and Insertion sort. Bars light up as they're compared and swap places as they move, with adjustable speed and array size. Each algorithm comes with its pseudocode and code.
 
-### Insertion Sort
-A simple sorting algorithm that builds the final sorted array one item at a time, with the idea of inserting each new element into its correct position.
+**Pathfinding:** A\*, Dijkstra, breadth-first search and depth-first search on a grid you can edit.
 
-## Pathfinding Algorithms
-### A* (A Star)
-An informed search algorithm that finds the shortest path between nodes by using heuristics to guide its search.
+- Drag to draw walls, and add weighted cells that cost more to cross
+- Move the start and finish points
+- Watch the visited cells spread out, then see the final path
 
-### Dijkstra's Algorithm
-An algorithm for finding the shortest paths between nodes in a graph, which may represent, for example, road networks.
+Each algorithm comes with a short explanation of how it works and when to use it.
 
-### Breadth-First Search (BFS)
-An algorithm for traversing or searching tree or graph data structures, exploring all neighbors at the present depth prior to moving on to nodes at the next depth level.
+## How it works
 
-### Depth-First Search (DFS)
-An algorithm for traversing or searching tree or graph data structures, prioritizing depth over breadth.
+Each algorithm runs to completion first and records every step it takes (each comparison, swap or visited cell). The UI then replays that list with timeouts. This keeps the algorithms as plain, testable functions, separate from the animation code.
 
-## Technologies Used
-- React
-- Material-UI (MUI)
-- JavaScript
-- CSS
+```
+src/
+  sort/
+    algorithms/     # bubble, selection, insertion: build a list of steps, then play it
+    components/     # bars, controls, speed and size sliders
+  path/
+    algorithms/     # A*, Dijkstra, BFS, DFS: return visited cells and the path
+    PathfindingVisualizer/  Node/  Guide/  Info/
+```
 
-## Installation
-To run this project locally, follow these steps:
+## Stack
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Cyril26/algorithm-visualizer.git
+React 18 · React Router · Material UI · react-syntax-highlighter · Create React App · Vercel
 
-## Author
+## Run it locally
 
-**Joel Cyril Odoom**  
-[GitHub Profile](https://github.com/Cyril26)
+```bash
+npm install
+npm start      # http://localhost:3000
+```
+
+## What I'd do next
+
+- Pause, step and scrub through the animation, not just play it
+- Merge sort, quick sort and heap sort
+- Run two algorithms side by side on the same grid
+- Rebuild on Vite with TypeScript, and add keyboard controls for the grid
 
 ---
 
-## Usage
-
-To use the Algorithm Visualizer, follow these steps:
+Built by [Joel Cyril Odoom](https://portfolio-o-eight.vercel.app) in 2024.
